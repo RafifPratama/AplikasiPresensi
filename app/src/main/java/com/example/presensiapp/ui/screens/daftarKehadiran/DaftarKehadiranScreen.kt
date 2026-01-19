@@ -8,4 +8,8 @@ fun DaftarKehadrianScreen(){
 }
 
 @Composable
-fun DaftarKehadiranContent(){}
+fun DaftarKehadiranContent(
+
+){
+
+}

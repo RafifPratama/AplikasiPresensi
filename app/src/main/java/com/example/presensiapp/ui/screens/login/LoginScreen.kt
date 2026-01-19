@@ -22,6 +22,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -30,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Color.Companion.Transparent
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -37,7 +40,9 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.presensiapp.R
+import com.example.presensiapp.data.local.token.AuthDataStore
 import kotlin.text.ifEmpty
 
 @Composable
@@ -45,6 +50,14 @@ fun LoginScreen(
     onLoginSuccess: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+//    val context = LocalContext.current
+//    val authDataStore = remember { AuthDataStore(context) }
+//    val viewModel : LoginViewModel = viewModel(
+//        factory = LoginViewModelFactory(authDataStore)
+//    )
+//
+//    val loginState by viewModel.loginState.collectAsState()
+
     var username by remember { mutableStateOf( "") }
     var password by remember { mutableStateOf( "") }
     var passwordVisible by remember { mutableStateOf( false) }
@@ -52,6 +65,18 @@ fun LoginScreen(
     var usernameError by remember { mutableStateOf("") }
     var passwordError by remember { mutableStateOf("") }
 
+//    LaunchedEffect(loginState) {
+//        when(loginState) {
+//            is LoginState.Success -> {
+//                onLoginSuccess()
+//                viewModel.resetState()
+//            }
+//            is LoginState.Error -> {
+//
+//            }
+//            else -> {}
+//        }
+//    }
 
     Box(
         modifier = modifier
@@ -143,13 +168,39 @@ fun LoginScreen(
                         colors = TextFieldDefaults.colors(
                             focusedContainerColor = Transparent,
                             unfocusedIndicatorColor = Transparent
-                        )
-
+                        ),
+                        //enabled = loginState !is LoginState.Loading
                     )
+
+//                    if (loginState is LoginState.Error) {
+//                        Text(
+//                            text = (loginState as LoginState.Error).message,
+//                            color = Color.Red,
+//                            modifier = modifier
+//                                .fillMaxWidth()
+//                                .padding(start = 10.dp, end = 10.dp, bottom = 16.dp),
+//                            textAlign = TextAlign.Center
+//                        )
+//                    }
 
                     Button(
                         onClick = {
-                            onLoginSuccess()
+//                            var isValid = true
+//
+//                            if (username.isBlank()) {
+//                                usernameError = "Username tidak boleh kosong"
+//                                isValid = false
+//                            }
+//
+//                            if (password.isBlank()) {
+//                                passwordError = "Password tidak boleh kosong"
+//                                isValid = false
+//                            }
+//
+//                            if (isValid) {
+//                                viewModel.login(username, password)
+//                            }
+                            onLoginSuccess
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF047BEC)),
                         shape = RoundedCornerShape(8.dp),
@@ -166,7 +217,7 @@ fun LoginScreen(
                     }
 
                     Image(
-                        painter = painterResource(id = R.drawable.logokemendesa),
+                        painter = painterResource(id = R.drawable.logo_kemendesa),
                         contentDescription = null,
                         modifier = modifier
                             .fillMaxWidth()
